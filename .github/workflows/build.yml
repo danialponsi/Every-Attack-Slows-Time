@@ -8,9 +8,9 @@ jobs:
       - name: Install Skyline Toolchain & Tools
         run: |
           cargo install --locked cargo-skyline
+          cargo install --locked rustup-toolchain-install-master
           rustup toolchain install nightly-2023-05-01 --component rust-src
-          rustup override set nightly-2023-05-01
-          cargo skyline update-std
+          rustup toolchain link skyline ~/.rustup/toolchains/nightly-2023-05-01-x86_64-unknown-linux-gnu
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
@@ -18,3 +18,4 @@ jobs:
         with:
           name: witch_time_attacks
           path: target/aarch64-skyline-switch/release/*.nro
+
