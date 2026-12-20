@@ -6,8 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust Nightly
-        uses: dtolnay/rust-toolchain@2025-03-01
+        uses: dtolnay/rust-toolchain@nightly
         with:
+          toolchain: nightly-2025-03-01
           components: rust-src
       - name: Install Skyline Tools
         run: cargo install cargo-skyline
