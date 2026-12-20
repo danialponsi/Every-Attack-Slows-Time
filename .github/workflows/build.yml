@@ -3,13 +3,18 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/skyline-rs/skyline-rs:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Skyline Toolchain & Tools
+        run: |
+          cargo install --locked cargo-skyline
+          rustup toolchain install nightly-2023-05-01 --component rust-src
+          rustup override set nightly-2023-05-01
+          cargo skyline update-std
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
         uses: actions/upload-artifact@v4
         with:
-          name: every_attack_witch_time
+          name: witch_time_attacks
           path: target/aarch64-skyline-switch/release/*.nro
