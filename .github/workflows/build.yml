@@ -13,7 +13,7 @@ jobs:
         run: |
           cargo install rustup-toolchain-install-master
           cargo install cargo-skyline
-          yes | cargo skyline build --release || true
+          rustup toolchain link skyline $(rustc --print sysroot)
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
