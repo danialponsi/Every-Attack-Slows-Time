@@ -5,15 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Prebuilt Skyline Toolchain
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Setup Skyline Toolchain
         run: |
           cargo install --locked cargo-skyline
-          mkdir -p ~/.rustup/toolchains/skyline
-          gh release download -R skyline-rs/rust -p "*x86_64-unknown-linux-gnu*" -D /tmp
-          tar -xf /tmp/rust-*.tar.* --strip-components=1 -C ~/.rustup/toolchains/skyline
-          rustup default skyline
+          cargo install --locked rustup-toolchain-install-master
+          rustup-toolchain-install-master -n skyline -c rust-src --targets aarch64-unknown-linux-gnu -- 1.78.0
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
@@ -21,3 +17,4 @@ jobs:
         with:
           name: witch_time_attacks
           path: target/aarch64-skyline-switch/release/*.nro
+
