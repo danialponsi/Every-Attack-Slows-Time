@@ -6,16 +6,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust Nightly
-        uses: dtolnay/rust-toolchain@nightly
+        uses: dtolnay/rust-toolchain@2025-03-01
         with:
           components: rust-src
       - name: Install Skyline Tools
-        run: |
-          cargo install rustup-toolchain-install-master
-          cargo install cargo-skyline
-          rustup toolchain link skyline $(rustc --print sysroot)
+        run: cargo install cargo-skyline
       - name: Build NRO
-        run: cargo skyline build --release
+        run: |
+          cat << 'EOF' > aarch64-skyline-switch.json
+          {
+            "arch": "aarch64",
+            "data-layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i8:8:32-i16:16:32-i64:64-i128:128-n32:64-S128-Fn32",
+            "dynamic-linking": true,
+            "executables": true,
+            "features": "+neon,+fp-armv8,+crypto",
+            "linker": "rust-lld",
+            "linker-flavor": "ld.lld",
+            "llvm-target": "aarch64-unknown-none",
+            "max-atomic-width": 128,
+            "os": "horizon",
+            "panic-strategy": "abort",
+            "position-independent-executables": true,
+            "relocation-model": "pic",
+            "target-c-int-width": "32",
+            "target-endian": "little",
+            "target-family": ["unix"],
+            "target-pointer-width": "64",
+            "vendor": "nintendo"
+          }
+          EOF
+          cargo build --release -Z build-std=core,alloc,std,panic_abort --target aarch64-skyline-switch.json
+          cargo skyline package --release
       - name: Upload NRO
         uses: actions/upload-artifact@v4
         with:
