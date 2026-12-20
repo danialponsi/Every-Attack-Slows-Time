@@ -3,17 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: ghcr.io/skyline-rs/skyline-rs:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Rust Nightly
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: nightly-2025-03-01
-          components: rust-src
-      - name: Install Skyline Tools
-        run: |
-          cargo install --locked cargo-skyline
-          cargo skyline update-std
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
