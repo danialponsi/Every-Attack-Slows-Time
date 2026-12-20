@@ -1,0 +1,15 @@
+name: Build NRO
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/ultimate-research/skyline-rs:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build NRO
+        run: cargo skyline build --release
+      - name: Upload NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: every_attack_witch_time
+          path: target/aarch64-skyline-switch/release/*.nro
