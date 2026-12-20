@@ -12,7 +12,7 @@ jobs:
       - name: Install Skyline Tools
         run: |
           cargo install rustup-toolchain-install-master
-          cargo install --git https://github.com/skyline-rs/cargo-skyline
+          cargo install cargo-skyline
           yes | cargo skyline build --release || true
       - name: Build NRO
         run: cargo skyline build --release
@@ -21,4 +21,3 @@ jobs:
         with:
           name: every_attack_witch_time
           path: target/aarch64-skyline-switch/release/*.nro
-
