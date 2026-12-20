@@ -11,7 +11,7 @@ jobs:
           toolchain: nightly-2025-03-01
           components: rust-src
       - name: Install Skyline Tools
-        run: cargo install cargo-skyline
+        run: cargo install --locked cargo-skyline
       - name: Build NRO
         run: |
           cat << 'EOF' > aarch64-skyline-switch.json
