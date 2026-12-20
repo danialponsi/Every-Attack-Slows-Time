@@ -9,7 +9,8 @@ jobs:
         run: |
           cargo install --locked cargo-skyline
           cargo install --locked rustup-toolchain-install-master
-          rustup-toolchain-install-master -n skyline -c rust-src --targets aarch64-unknown-linux-gnu -- 1.78.0
+          HASH=$(git ls-remote https://github.com refs/heads/master | cut -f1)
+          rustup-toolchain-install-master -n skyline -c rust-src --targets aarch64-unknown-linux-gnu -- $HASH
       - name: Build NRO
         run: cargo skyline build --release
       - name: Upload NRO
@@ -17,4 +18,3 @@ jobs:
         with:
           name: witch_time_attacks
           path: target/aarch64-skyline-switch/release/*.nro
-
