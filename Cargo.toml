@@ -1,0 +1,18 @@
+[package]
+name = "every_attack_witch_time"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lazy_static = { version = "1.5", features = ["spin_no_std"] }
+skyline = { git = "https://github.com/ultimate-research/skyline-rs", default-features = false }
+smash = { package = "skyline_smash", git = "https://github.com/ultimate-research/skyline-smash", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
