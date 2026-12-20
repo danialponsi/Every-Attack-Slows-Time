@@ -7,9 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Toolchain & Packager
         run: |
+          cargo install --locked cargo-skyline
           rustup toolchain install nightly-2023-05-01 --component rust-src
           rustup override set nightly-2023-05-01
-          cargo install --locked cargo-skyline
       - name: Build NRO
         run: |
           cat << 'EOF' > aarch64-skyline-switch.json
